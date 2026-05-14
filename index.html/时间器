@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的学习计时器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #timer {
+            font-size: 48px;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 我的学习计时器</h1>
+    <p>点击“开始”记录你的学习时间</p>
+    
+    <button onclick="startTimer()">开始学习</button>
+    <button onclick="stopTimer()">结束学习</button>
+    
+    <div id="timer">00:00:00</div>
+
+    <script>
+        let startTime;
+        let timerInterval;
+
+        function startTimer() {
+    startTime = new Date(); // 只要去掉 let，直接赋值就行
+    timerInterval = setInterval(updateTimer, 1000);
+}
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+       function updateTimer() {
+    const currentTime = new Date();
+    const elapsedTime = new Date(currentTime - startTime); // 这里补上括号
+
+    const hours = String(elapsedTime.getUTCHours()).padStart(2, '0');
+    const minutes = String(elapsedTime.getUTCMinutes()).padStart(2, '0');
+    const seconds = String(elapsedTime.getUTCSeconds()).padStart(2, '0');
+
+    document.getElementById('timer').textContent = `${hours}:${minutes}:${seconds}`;
+}
+    </script>
+</body>
+</html>
